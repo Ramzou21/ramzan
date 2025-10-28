@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <title>RZCoin VIP – Dédicace</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #0f0f0f;
+        color: white;
+        text-align: center;
+        padding: 40px;
+      }
+      input, textarea {
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        width: 80%;
+        margin-top: 10px;
+      }
+      button {
+        background: #00ff99;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎤 RZCoin VIP – Dédicace</h1>
+    <p>Envoie un message à RZ et gagne une dédicace exclusive 💎</p>
+
+    <form id="dedicaceForm">
+      <input type="text" id="nom" placeholder="Ton nom" required /><br>
+      <textarea id="message" rows="4" placeholder="Écris ton message pour RZ" required></textarea><br>
+      <button type="submit">Envoyer la demande</button>
+    </form>
+
+    <p id="status"></p>
+
+    <script>
+      document.getElementById("dedicaceForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = {
+          nom: document.getElementById("nom").value,
+          message: document.getElementById("message").value,
+          wallet: document.getElementById("wallet").value
+        };
+
+        const res = await fetch("https://rzcvip.onrender.com/api/send-mail", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          document.getElementById("status").innerText = "✅ Demande envoyée à RZ !";
+          document.getElementById("dedicaceForm").reset();
+        } else {
+          document.getElementById("status").innerText = "❌ Erreur d’envoi.";
+        }
+      });
+    </script>
+  </body>
+</html>
